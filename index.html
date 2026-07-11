@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exposicions Prompt Studio v1.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">PROMPT MASTER — EXPOSICIONS</p>
+      <h1>Exposicions Prompt Studio</h1>
+      <p class="subtitle">Genera prompts coherents per crear visitants i obres d’art en una galeria vista completament de front.</p>
+    </div>
+    <span class="version">v1.0</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <div class="section-heading">
+        <h2>Configuració</h2>
+        <div class="actions compact">
+          <button id="randomBtn" class="secondary">Combinació aleatòria</button>
+          <button id="resetBtn" class="ghost">Restablir</button>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <label for="preset">Preset ràpid</label>
+        <select id="preset">
+          <option value="">Personalitzat</option>
+          <option value="elegantWoman">Dona elegant</option>
+          <option value="elderlyMan">Home gran amb abric</option>
+          <option value="youngCouple">Parella jove</option>
+          <option value="family">Família amb nens</option>
+          <option value="students">Grup d’estudiants</option>
+        </select>
+      </div>
+
+      <div class="grid">
+        <fieldset>
+          <legend>Personatges</legend>
+
+          <label>Nombre de persones
+            <select id="count">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+            </select>
+          </label>
+
+          <label>Tipologia
+            <select id="personType">
+              <option>Dona</option>
+              <option>Home</option>
+              <option>Nen</option>
+              <option>Nena</option>
+              <option>Adolescent</option>
+              <option>Parella</option>
+              <option>Família</option>
+              <option>Grup mixt</option>
+            </select>
+          </label>
+
+          <label>Edat
+            <select id="age">
+              <option>8 anys</option>
+              <option>15 anys</option>
+              <option>25 anys</option>
+              <option selected>45 anys</option>
+              <option>65 anys</option>
+              <option>80 anys</option>
+            </select>
+          </label>
+
+          <label>Alçada
+            <select id="height">
+              <option>Baixa</option>
+              <option selected>Mitjana</option>
+              <option>Alta</option>
+            </select>
+          </label>
+
+          <label>Complexió
+            <select id="body">
+              <option>Molt prima</option>
+              <option>Prima</option>
+              <option selected>Normal</option>
+              <option>Corpulenta</option>
+              <option>Grassa</option>
+            </select>
+          </label>
+
+          <label>Cabell
+            <select id="hair">
+              <option>Cabell curt</option>
+              <option>Mitja melena</option>
+              <option>Cabell llarg</option>
+              <option selected>Cabell recollit en un monyo baix</option>
+              <option>Cua baixa</option>
+              <option>Cabell arrissat</option>
+              <option>Cabell gris</option>
+              <option>Calb</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Vestuari i postura</legend>
+
+          <label>Temporada
+            <select id="season">
+              <option selected>Estiu</option>
+              <option>Entretemps</option>
+              <option>Hivern</option>
+            </select>
+          </label>
+
+          <label>Estil de roba
+            <select id="clothing">
+              <option selected>Elegant</option>
+              <option>Casual</option>
+              <option>Minimalista</option>
+              <option>Urbà</option>
+              <option>Esportiu</option>
+              <option>Clàssic</option>
+            </select>
+          </label>
+
+          <label>Peça principal
+            <select id="garment">
+              <option>Vestit midi</option>
+              <option selected>Brusa i pantalons rectes</option>
+              <option>Texans i camisa</option>
+              <option>Abric llarg</option>
+              <option>Gavardina</option>
+              <option>Jersei i pantalons</option>
+              <option>Samarreta i pantalons curts</option>
+            </select>
+          </label>
+
+          <label>Calçat
+            <select id="shoes">
+              <option selected>Sabates elegants planes</option>
+              <option>Sandàlies</option>
+              <option>Vambes</option>
+              <option>Botes</option>
+              <option>Mocassins</option>
+            </select>
+          </label>
+
+          <label>Postura
+            <select id="pose">
+              <option selected>Dreta, observant els quadres</option>
+              <option>Amb les mans darrere l’esquena</option>
+              <option>Amb els braços creuats</option>
+              <option>Amb una mà a la barbeta</option>
+              <option>Llegint la cartela</option>
+              <option>Caminant lentament</option>
+              <option>Assenyalant una obra</option>
+            </select>
+          </label>
+
+          <label>Accessoris
+            <select id="accessory">
+              <option>Cap</option>
+              <option selected>Bossa de mà discreta</option>
+              <option>Motxilla</option>
+              <option>Bastó</option>
+              <option>Ulleres</option>
+              <option>Barret</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Obres d’art</legend>
+
+          <label>Tipus d’obra
+            <select id="artType">
+              <option selected>Pintures</option>
+              <option>Fotografies</option>
+              <option>Gravats</option>
+              <option>Collages</option>
+              <option>Obres mixtes</option>
+            </select>
+          </label>
+
+          <label>Estil
+            <select id="artStyle">
+              <option>Clàssic</option>
+              <option>Impressionista</option>
+              <option>Expressionista</option>
+              <option selected>Abstracte contemporani</option>
+              <option>Minimalista</option>
+              <option>Surrealista</option>
+              <option>Pop art</option>
+              <option>Paisatgístic</option>
+              <option>Retrat</option>
+            </select>
+          </label>
+
+          <label>Nombre d’obres
+            <select id="artCount">
+              <option>1 obra gran</option>
+              <option selected>2 obres grans</option>
+              <option>3 obres mitjanes</option>
+              <option>6 obres petites</option>
+              <option>Paret tipus saló</option>
+            </select>
+          </label>
+
+          <label>Format
+            <select id="artFormat">
+              <option selected>Vertical</option>
+              <option>Horitzontal</option>
+              <option>Quadrat</option>
+              <option>Mixt</option>
+              <option>Díptic</option>
+              <option>Tríptic</option>
+            </select>
+          </label>
+
+          <label>Marc
+            <select id="frame">
+              <option selected>Marc fi de fusta clara</option>
+              <option>Marc negre mat</option>
+              <option>Marc blanc</option>
+              <option>Marc daurat clàssic</option>
+              <option>Sense marc</option>
+            </select>
+          </label>
+
+          <label>Paleta de les obres
+            <select id="palette">
+              <option selected>Neutres càlids</option>
+              <option>Colors vius</option>
+              <option>Blanc i negre</option>
+              <option>Tons terrosos</option>
+              <option>Blaus i verds</option>
+              <option>Pastels</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Galeria i càmera</legend>
+
+          <label>Espai
+            <select id="gallery">
+              <option selected>Galeria contemporània minimalista</option>
+              <option>Museu clàssic</option>
+              <option>Espai industrial rehabilitat</option>
+              <option>Galeria privada elegant</option>
+              <option>Museu nòrdic</option>
+            </select>
+          </label>
+
+          <label>Paret
+            <select id="wall">
+              <option selected>Blanca</option>
+              <option>Gris clar</option>
+              <option>Beix càlid</option>
+              <option>Verd fosc</option>
+              <option>Blau nit</option>
+            </select>
+          </label>
+
+          <label>Terra
+            <select id="floor">
+              <option selected>Fusta clara</option>
+              <option>Microciment</option>
+              <option>Marbre clar</option>
+              <option>Parquet fosc</option>
+            </select>
+          </label>
+
+          <label>Il·luminació
+            <select id="lighting">
+              <option selected>Il·luminació suau de museu</option>
+              <option>Focus direccionals</option>
+              <option>Llum natural difusa</option>
+              <option>Ambient dramàtic</option>
+            </select>
+          </label>
+
+          <label>Format d’imatge
+            <select id="ratio">
+              <option selected>4:5 vertical</option>
+              <option>3:4 vertical</option>
+              <option>1:1 quadrat</option>
+              <option>16:9 horitzontal</option>
+            </select>
+          </label>
+
+          <label>Qualitat
+            <select id="quality">
+              <option selected>Fotorealisme editorial</option>
+              <option>Fotografia documental</option>
+              <option>Fotografia cinematogràfica</option>
+              <option>Fotografia de catàleg</option>
+            </select>
+          </label>
+        </fieldset>
+      </div>
+
+      <label class="notes-label">Indicacions addicionals
+        <textarea id="notes" rows="3" placeholder="Exemple: la dona porta un abric vermell, les obres tenen textures gruixudes..."></textarea>
+      </label>
+
+      <button id="generateBtn" class="primary">Generar prompt</button>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="section-heading">
+        <h2>Prompt generat</h2>
+        <button id="copyBtn" class="secondary">Copiar</button>
+      </div>
+
+      <textarea id="output" readonly spellcheck="false"></textarea>
+
+      <div class="locks">
+        <h3>Bloquejos actius</h3>
+        <ul>
+          <li>Càmera perpendicular a la paret.</li>
+          <li>Quadres completament frontals i sense distorsió.</li>
+          <li>Personatges vistos des del darrere.</li>
+          <li>Cos sencer, peus i calçat visibles.</li>
+          <li>Proporcions corporals naturals.</li>
+          <li>Sense text, marques d’aigua ni logotips.</li>
+        </ul>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    Exposicions Prompt Studio v1.0 · App estàtica preparada per a GitHub Pages
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
